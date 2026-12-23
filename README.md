@@ -1,58 +1,214 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# OrgTrack — Member 1 Contribution
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Project:** OrgTrack — Organization and Event Management System  
+**Member:** 1 — Villabeto  
+**Framework:** Laravel 13  
+**Language:** PHP  
+**Database:** SQLite (local development)  
+**Branch:** `dev-member1-VILLABETO`
 
-## About Laravel
+## 1. Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+OrgTrack is a web-based organization and event management system designed to help manage school organizations, their members, events, and attendance.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+As Member 1, my contribution focuses on establishing the Laravel application foundation, implementing authentication and role-based access control, developing the dashboard, creating the shared interface layout, and providing organization management functionality.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 2. Scope of Contribution
 
-## Learning Laravel
+### A. Laravel Application Foundation
+- Set up the Laravel application structure.
+- Organized controllers, models, middleware, routes, and Blade views.
+- Configured environment variables and database connectivity.
+- Prepared the application for integration with other members' modules.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### B. Authentication and User Management
+- Implemented login and registration functionality.
+- Implemented logout functionality.
+- Used Laravel authentication features to manage user sessions.
+- Prevented newly registered users from assigning themselves the administrator role.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### C. Role-Based Access Control
+- Implemented Admin and Staff roles.
+- Added middleware to restrict administrator-only pages and actions.
+- Restricted unauthorized users from accessing protected routes.
+- Displayed role information in the shared application interface.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### D. Dashboard
+- Created the main dashboard interface.
+- Added summary cards for organization, event, attendance, and pending event proposal counts.
+- Integrated a Chart.js chart for monthly event information.
+- Added a section for upcoming events.
+- Organized dashboard information into a responsive layout.
 
-## Agentic Development
+### E. Shared Layout and Navigation
+- Created a reusable Blade layout for application pages.
+- Implemented shared navigation, sidebar, and top bar components.
+- Applied consistent styling across the interface.
+- Customized the application branding to use OrgTrack instead of the default Laravel branding.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### F. Organization Management
+- Created organization management routes and controller actions.
+- Developed Blade views for listing, creating, viewing, editing, and managing organizations.
+- Restricted organization management routes to authorized administrators.
 
-```bash
-composer require laravel/boost --dev
+## 3. Technologies Used
 
-php artisan boost:install
+| Technology | Purpose |
+|---|---|
+| Laravel 13 | Backend web application framework |
+| PHP | Server-side programming |
+| Blade | Dynamic page templates |
+| SQLite | Local development database |
+| HTML and CSS | Page structure and styling |
+| JavaScript | Client-side interactions |
+| Chart.js | Dashboard chart visualization |
+| Git and GitHub | Version control and collaboration |
+
+## 4. Project Structure
+
+The following directories contain the main areas related to my contribution:
+
+```text
+app/
+├── Http/
+│   ├── Controllers/
+│   │   └── DashboardController.php
+│   └── Middleware/
+│       └── EnsureUserIsAdmin.php
+└── Models/
+
+database/
+└── migrations/
+
+resources/
+└── views/
+    ├── layouts/
+    │   └── app.blade.php
+    ├── organizations/
+    └── dashboard.blade.php
+
+routes/
+└── web.php
+
+public/
+└── images/
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Other Laravel configuration, authentication, testing, and dependency files are included in the project as required.
 
-## Contributing
+## 5. Security Measures
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Protected routes using authentication and role-checking middleware.
+- Restricted administrator functionality to authorized users.
+- Prevented users from granting themselves administrator privileges during registration.
+- Kept environment-specific configuration in `.env`, which should not be committed to GitHub.
+- Excluded local database files and other sensitive development files from version control.
 
-## Code of Conduct
+## 6. Testing and Verification
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+The following areas were tested during development:
 
-## Security Vulnerabilities
+- User login and registration.
+- User logout.
+- Access restrictions for Admin and Staff roles.
+- Prevention of administrator self-assignment during registration.
+- Dashboard summary card and chart rendering.
+- Display of upcoming events.
+- Organization management routes and views.
+- PHP syntax checks for relevant controllers.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**Note:** Dashboard counts and other database-dependent features should be verified using actual database records. Visual rendering alone does not confirm that every function is fully integrated.
 
-## License
+## 7. Setup Instructions
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Prerequisites
+- PHP compatible with Laravel 13
+- Composer
+- Node.js and npm
+- Git
+
+### Installation
+
+1. Clone the repository and enter the project directory:
+
+   ```bash
+   git clone <repository-url>
+   cd <project-directory>
+   ```
+
+2. Install PHP dependencies:
+
+   ```bash
+   composer install
+   ```
+
+3. Create the local environment file:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   On Windows PowerShell, use:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+4. Generate the application key:
+
+   ```bash
+   php artisan key:generate
+   ```
+
+5. Configure SQLite in `.env`:
+
+   ```env
+   DB_CONNECTION=sqlite
+   ```
+
+   Ensure that the SQLite database file exists at `database/database.sqlite` before running migrations. Create an empty file if needed.
+
+6. Run the database migrations:
+
+   ```bash
+   php artisan migrate
+   ```
+
+7. Install frontend dependencies and build the assets:
+
+   ```bash
+   npm install
+   npm run build
+   ```
+
+8. Start the Laravel development server:
+
+   ```bash
+   php artisan serve
+   ```
+
+9. Open the local URL shown in the terminal, usually `http://127.0.0.1:8000`.
+
+**Important:** Configure any required database settings and follow the project's actual authentication and seeding setup before testing. Do not run destructive database commands against a database containing important data.
+
+## 8. Git Branch
+
+My work is maintained on the following development branch:
+
+```text
+dev-member1-VILLABETO
+```
+
+To switch to the branch:
+
+```bash
+git checkout dev-member1-VILLABETO
+```
+
+Changes should be committed and pushed to this branch before being reviewed or merged into the main project branch.
+
+## 9. Conclusion
+
+My contribution establishes the core application structure and shared interface of OrgTrack. It provides authentication, role-based access control, a dashboard, reusable navigation, and organization management functionality to support the integration of the other project modules.
+
+The remaining modules and their integrations can be developed by the other team members and combined with this foundation through Git collaboration.
