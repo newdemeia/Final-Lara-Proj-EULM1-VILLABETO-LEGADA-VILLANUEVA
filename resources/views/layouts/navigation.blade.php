@@ -55,6 +55,17 @@
             @endif
         @endif
 
+        @if (Route::has('event-proposals.index'))
+            <a href="{{ route('event-proposals.index') }}"
+               class="ot-nav-link {{ request()->routeIs('event-proposals.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 3h9l3 3v15H6zM14 3v5h5M9 12h6M9 16h6"></path>
+                </svg>
+                Event Proposals
+            </a>
+        @endif
+
         <a href="{{ route('profile.edit') }}"
            class="ot-nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
