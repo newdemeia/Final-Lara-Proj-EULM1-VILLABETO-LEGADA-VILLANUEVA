@@ -80,7 +80,7 @@
         @enderror
     </div>
 
-    <button type="submit" class="primary-btn">Create my account &rarr;</button>
+    <button type="submit" class="primary-btn">Create account &rarr;</button>
 </form>
 
 <div class="form-bottom">
