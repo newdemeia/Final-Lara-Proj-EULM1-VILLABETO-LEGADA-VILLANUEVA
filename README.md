@@ -3,7 +3,7 @@
 ## Project Information
 
 - **Project:** OrgTrack
-- **Contributor:** Member 1 - Villabeto
+- **Group Members:** Member 1 - Villabeto, Member 2 Villanueva, Member 3 Legada
 - **Framework:** Laravel 13
 - **Language:** PHP
 - **Database:** SQLite for local development
@@ -15,7 +15,7 @@ OrgTrack is a web-based system designed to help manage school organizations, org
 
 The system aims to reduce manual paperwork by providing a centralized platform for organization management and event coordination.
 
-My contribution focuses on the Laravel application foundation, authentication, role-based access control, dashboard, shared interface, and organization management functionality.
+**Member 1** - My contribution focuses on the Laravel application foundation, authentication, role-based access control, dashboard, shared interface, and organization management functionality.
 
 ## 2. Scope of Contribution
 
@@ -233,3 +233,7 @@ Review changes before committing, and never include `.env` or local database fil
 My contribution establishes the core OrgTrack application foundation, including authentication, role-based access control, the dashboard, shared interface, and organization management functionality.
 
 This foundation supports integration with the event proposal, event management, membership, and attendance modules developed collaboratively by the team.
+
+**Member 2**
+
+**Member 3**
