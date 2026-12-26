@@ -42,7 +42,7 @@
 
     <div>
         <label for="status" class="mb-1 block text-sm font-medium text-gray-700">
-            Organization status <span class="text-red-500">*</span>
+            Organization Status <span class="text-red-500">*</span>
         </label>
 
         <select
