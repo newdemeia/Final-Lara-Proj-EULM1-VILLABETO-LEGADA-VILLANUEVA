@@ -17,7 +17,7 @@
             <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200 sm:p-8">
                 <div class="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                        <p class="text-sm font-medium text-gray-500">Organization name</p>
+                        <p class="text-sm font-medium text-gray-500">Organization Name</p>
                         <h3 class="mt-1 text-2xl font-bold text-gray-900">
                             {{ $organization->org_name }}
                         </h3>
