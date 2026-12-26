@@ -420,7 +420,7 @@
                     </span>
                 </div>
                 <p class="dash-card-number">{{ number_format($attendanceCount) }}</p>
-                <p class="dash-card-foot">Recorded attendance entries</p>
+                <p class="dash-card-foot">Recorded Attendance Entries</p>
             </article>
 
             <article class="dash-card">
