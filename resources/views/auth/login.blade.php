@@ -65,7 +65,7 @@
 
 <div class="form-bottom">
     Don't have an account?
-    <a class="text-link" href="{{ route('register') }}">Create one</a>
+    <a class="text-link" href="{{ route('register') }}">Please create one</a>
 </div>
 
 <script>
