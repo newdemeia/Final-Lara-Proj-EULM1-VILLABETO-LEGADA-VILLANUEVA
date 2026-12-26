@@ -1,199 +1,212 @@
-# OrgTrack — Member 1 Contribution
+# OrgTrack - Organization and Event Management System
 
-**Project:** OrgTrack — Organization and Event Management System  
-**Member:** 1 — Villabeto  
-**Framework:** Laravel 13  
-**Language:** PHP  
-**Database:** SQLite (local development)  
-**Branch:** `dev-member1-VILLABETO`
+## Project Information
 
-## 1. Overview
+- **Project:** OrgTrack
+- **Group Members:** Member 1 - Villabeto, Member 2 Villanueva, Member 3 Legada
+- **Framework:** Laravel 13
+- **Language:** PHP
+- **Database:** SQLite for local development
+- **Development Branch:** `dev-member1-VILLABETO`
 
-OrgTrack is a web-based organization and event management system designed to help manage school organizations, their members, events, and attendance.
+## 1. Project Overview
 
-As Member 1, my contribution focuses on establishing the Laravel application foundation, implementing authentication and role-based access control, developing the dashboard, creating the shared interface layout, and providing organization management functionality.
+OrgTrack is a web-based system designed to help manage school organizations, organization members, event proposals, events, and attendance records.
+
+The system aims to reduce manual paperwork by providing a centralized platform for organization management and event coordination.
+
+**Member 1** - My contribution focuses on the Laravel application foundation, authentication, role-based access control, dashboard, shared interface, and organization management functionality.
 
 ## 2. Scope of Contribution
 
-### A. Laravel Application Foundation
-- Set up the Laravel application structure.
-- Organized controllers, models, middleware, routes, and Blade views.
-- Configured environment variables and database connectivity.
-- Prepared the application for integration with other members' modules.
+### A. Application Foundation
+- Organized the Laravel application structure.
+- Prepared controllers, models, middleware, routes, and Blade views.
+- Configured the application for local database development.
+- Prepared shared components for integration with other team members' modules.
 
-### B. Authentication and User Management
-- Implemented login and registration functionality.
-- Implemented logout functionality.
+### B. Authentication
+- Implemented login, registration, and logout functionality.
 - Used Laravel authentication features to manage user sessions.
 - Prevented newly registered users from assigning themselves the administrator role.
 
 ### C. Role-Based Access Control
-- Implemented Admin and Staff roles.
-- Added middleware to restrict administrator-only pages and actions.
+- Implemented administrator and staff role handling.
+- Added middleware for administrator-only access.
 - Restricted unauthorized users from accessing protected routes.
 - Displayed role information in the shared application interface.
 
 ### D. Dashboard
 - Created the main dashboard interface.
-- Added summary cards for organization, event, attendance, and pending event proposal counts.
-- Integrated a Chart.js chart for monthly event information.
-- Added a section for upcoming events.
-- Organized dashboard information into a responsive layout.
+- Added summary cards for organizations, events, attendance, and pending event proposals.
+- Integrated a Chart.js visualization for event information.
+- Added an upcoming-events section.
+- Organized dashboard content into a responsive layout.
 
-### E. Shared Layout and Navigation
-- Created a reusable Blade layout for application pages.
-- Implemented shared navigation, sidebar, and top bar components.
-- Applied consistent styling across the interface.
-- Customized the application branding to use OrgTrack instead of the default Laravel branding.
+### E. Shared Layout and Branding
+- Created reusable Blade layout components.
+- Organized shared navigation, sidebar, and top-bar elements.
+- Applied consistent interface styling.
+- Replaced default Laravel branding with OrgTrack branding.
 
 ### F. Organization Management
 - Created organization management routes and controller actions.
-- Developed Blade views for listing, creating, viewing, editing, and managing organizations.
-- Restricted organization management routes to authorized administrators.
+- Prepared views for listing, creating, viewing, and editing organizations.
+- Applied administrator access restrictions to organization management routes.
 
 ## 3. Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Laravel 13 | Backend web application framework |
+| Laravel 13 | Backend web framework |
 | PHP | Server-side programming |
 | Blade | Dynamic page templates |
 | SQLite | Local development database |
 | HTML and CSS | Page structure and styling |
 | JavaScript | Client-side interactions |
-| Chart.js | Dashboard chart visualization |
+| Chart.js | Dashboard data visualization |
 | Git and GitHub | Version control and collaboration |
 
-## 4. Project Structure
-
-The following directories contain the main areas related to my contribution:
+## 4. Main Project Structure
 
 ```text
 app/
-├── Http/
-│   ├── Controllers/
-│   │   └── DashboardController.php
-│   └── Middleware/
-│       └── EnsureUserIsAdmin.php
-└── Models/
+|-- Http/
+|   |-- Controllers/
+|   |   |-- DashboardController.php
+|   |   |-- OrganizationController.php
+|   |-- Middleware/
+|       |-- EnsureUserIsAdmin.php
+|-- Models/
 
 database/
-└── migrations/
+|-- migrations/
+|-- seeders/
 
 resources/
-└── views/
-    ├── layouts/
-    │   └── app.blade.php
-    ├── organizations/
-    └── dashboard.blade.php
+|-- views/
+|   |-- layouts/
+|   |-- organizations/
+|   |-- dashboard.blade.php
 
 routes/
-└── web.php
+|-- web.php
 
 public/
-└── images/
+|-- images/
 ```
 
-Other Laravel configuration, authentication, testing, and dependency files are included in the project as required.
+Other Laravel configuration, authentication, testing, and dependency files are included in the project.
 
 ## 5. Security Measures
 
-- Protected routes using authentication and role-checking middleware.
-- Restricted administrator functionality to authorized users.
-- Prevented users from granting themselves administrator privileges during registration.
-- Kept environment-specific configuration in `.env`, which should not be committed to GitHub.
-- Excluded local database files and other sensitive development files from version control.
+- Protected application routes with authentication middleware.
+- Restricted administrator-only functions using role-checking middleware.
+- Prevented public registration from granting administrator privileges.
+- Kept environment-specific configuration in `.env`.
+- Excluded local database files and environment secrets from version control.
 
 ## 6. Testing and Verification
 
-The following areas were tested during development:
+The following areas were checked during development:
 
-- User login and registration.
-- User logout.
-- Access restrictions for Admin and Staff roles.
+- Login, registration, and logout.
+- Role-based access restrictions.
 - Prevention of administrator self-assignment during registration.
-- Dashboard summary card and chart rendering.
-- Display of upcoming events.
+- Dashboard interface and chart rendering.
 - Organization management routes and views.
-- PHP syntax checks for relevant controllers.
+- PHP syntax for relevant controllers.
 
-**Note:** Dashboard counts and other database-dependent features should be verified using actual database records. Visual rendering alone does not confirm that every function is fully integrated.
+Database-dependent functionality should also be tested with actual records. A displayed dashboard card or chart does not, by itself, prove that its database integration is working correctly.
 
-## 7. Setup Instructions
+## 7. Installation and Setup
 
 ### Prerequisites
+
+Install the following before starting:
+
 - PHP compatible with Laravel 13
 - Composer
 - Node.js and npm
 - Git
 
-### Installation
+### Step 1: Clone the repository
 
-1. Clone the repository and enter the project directory:
+```bash
+git clone <repository-url>
+cd <project-directory>
+```
 
-   ```bash
-   git clone <repository-url>
-   cd <project-directory>
-   ```
+Replace the placeholders with the repository URL and directory name.
 
-2. Install PHP dependencies:
+### Step 2: Install PHP dependencies
 
-   ```bash
-   composer install
-   ```
+```bash
+composer install
+```
 
-3. Create the local environment file:
+### Step 3: Create the environment file
 
-   ```bash
-   cp .env.example .env
-   ```
+On Windows PowerShell:
 
-   On Windows PowerShell, use:
+```powershell
+Copy-Item .env.example .env
+```
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+If `.env` already exists, do not overwrite your existing configuration.
 
-4. Generate the application key:
+### Step 4: Generate the application key
 
-   ```bash
-   php artisan key:generate
-   ```
+```bash
+php artisan key:generate
+```
 
-5. Configure SQLite in `.env`:
+### Step 5: Configure SQLite
 
-   ```env
-   DB_CONNECTION=sqlite
-   ```
+In `.env`, configure the database connection:
 
-   Ensure that the SQLite database file exists at `database/database.sqlite` before running migrations. Create an empty file if needed.
+```env
+DB_CONNECTION=sqlite
+```
 
-6. Run the database migrations:
+Create the SQLite database file if it does not exist:
 
-   ```bash
-   php artisan migrate
-   ```
+```powershell
+if (-not (Test-Path .\database\database.sqlite)) {
+    New-Item -ItemType File -Path .\database\database.sqlite
+}
+```
 
-7. Install frontend dependencies and build the assets:
+Check any additional database settings in `.env.example` and ensure they match the project's configuration.
 
-   ```bash
-   npm install
-   npm run build
-   ```
+### Step 6: Run database migrations
 
-8. Start the Laravel development server:
+```bash
+php artisan migrate
+```
 
-   ```bash
-   php artisan serve
-   ```
+Use the project's documented seeding procedure if initial accounts or sample records are required.
 
-9. Open the local URL shown in the terminal, usually `http://127.0.0.1:8000`.
+### Step 7: Install and build frontend assets
 
-**Important:** Configure any required database settings and follow the project's actual authentication and seeding setup before testing. Do not run destructive database commands against a database containing important data.
+```bash
+npm install
+npm run build
+```
 
-## 8. Git Branch
+### Step 8: Start the development server
 
-My work is maintained on the following development branch:
+```bash
+php artisan serve
+```
+
+Open the local URL displayed in the terminal, usually `http://127.0.0.1:8000`.
+
+**Important:** Keep `.env` private. Do not commit environment secrets or your local database. Avoid destructive database commands when important records are present.
+
+## 8. Git Collaboration
+
+My work is maintained on the following branch:
 
 ```text
 dev-member1-VILLABETO
@@ -202,14 +215,31 @@ dev-member1-VILLABETO
 To switch to the branch:
 
 ```bash
-git checkout dev-member1-VILLABETO
+git switch dev-member1-VILLABETO
 ```
 
-Changes should be committed and pushed to this branch before being reviewed or merged into the main project branch.
+After making and testing a meaningful change, commit the relevant files and push the branch:
+
+```bash
+git add README.md
+git commit -m "Improve OrgTrack project documentation"
+git push origin dev-member1-VILLABETO
+```
+
+Review changes before committing, and never include `.env` or local database files.
 
 ## 9. Conclusion
 
-My contribution establishes the core application structure and shared interface of OrgTrack. It provides authentication, role-based access control, a dashboard, reusable navigation, and organization management functionality to support the integration of the other project modules.
+My contribution establishes the core OrgTrack application foundation, including authentication, role-based access control, the dashboard, shared interface, and organization management functionality.
+
+This foundation supports integration with the event proposal, event management, membership, and attendance modules developed collaboratively by the team.
+
+## Screenshots
+
+### Organization Management
+
+![OrgTrack Organizations](public/images/screenshots/organizations.png)
+
 
 The remaining modules and their integrations can be developed by the other team members and combined with this foundation through Git collaboration.
 
