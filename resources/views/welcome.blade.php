@@ -232,7 +232,7 @@
 
                     <div class="preview-greeting">
                         <small>YOUR ORGANIZATION AT A GLANCE</small>
-                        <h3>Everything in sync.</h3>
+                        <h3>Everything in track.</h3>
                         <p>A simple view of the things that keep your group moving.</p>
                     </div>
 
@@ -268,7 +268,7 @@
 
         <section class="section" id="features">
             <div class="container">
-                <div class="section-heading">
+                <div class="section-heading
                     <div class="eyebrow">One platform, three modules</div>
                     <h2>Everything your organization needs to stay in sync.</h2>
                     <p>Keep essential organization information in one place with clear, connected modules designed to simplify everyday management.</p>
