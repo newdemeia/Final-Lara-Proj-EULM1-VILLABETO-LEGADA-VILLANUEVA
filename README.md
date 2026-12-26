@@ -212,3 +212,7 @@ Changes should be committed and pushed to this branch before being reviewed or m
 My contribution establishes the core application structure and shared interface of OrgTrack. It provides authentication, role-based access control, a dashboard, reusable navigation, and organization management functionality to support the integration of the other project modules.
 
 The remaining modules and their integrations can be developed by the other team members and combined with this foundation through Git collaboration.
+
+## Member 2 module
+
+See [Event Proposal Management](docs/member2-villanueva.md) for scope, setup, demo accounts, routes, integration and tests.
