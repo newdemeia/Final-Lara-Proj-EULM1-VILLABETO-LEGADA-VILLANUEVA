@@ -1,4 +1,3 @@
-
 <?php
 
 namespace Database\Seeders;
@@ -11,14 +10,17 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@schoolorg.test'],
-            [
-                'name' => 'OrgTrack Administrator',
-                'password' => Hash::make('OrgTrackAdmin123!'),
-                'role' => 'admin',
-            ]
-        );
+        $admin = User::firstOrNew([
+            'email' => 'admin@schoolorg.test',
+        ]);
+
+        if (!$admin->exists) {
+            $admin->name = 'OrgTrack Administrator';
+            $admin->password = Hash::make('OrgTrackAdmin123!');
+        }
+
+        $admin->role = 'admin';
+        $admin->save();
 
         $this->call(EventProposalSeeder::class);
     }

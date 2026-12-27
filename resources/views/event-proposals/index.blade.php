@@ -19,6 +19,7 @@
                        placeholder="Title, venue, or organization"
                        class="w-full rounded-lg border-gray-300 text-sm focus:border-green-600 focus:ring-green-600">
             </div>
+            @if (auth()->user()->isAdmin())
             <div>
                 <label for="org_id" class="mb-1 block text-sm font-semibold text-gray-700">Organization</label>
                 <select name="org_id" id="org_id" class="w-full rounded-lg border-gray-300 text-sm focus:border-green-600 focus:ring-green-600">
@@ -30,6 +31,7 @@
                     @endforeach
                 </select>
             </div>
+            @endif
             <div>
                 <label for="status" class="mb-1 block text-sm font-semibold text-gray-700">Status</label>
                 <select name="status" id="status" class="w-full rounded-lg border-gray-300 text-sm focus:border-green-600 focus:ring-green-600">

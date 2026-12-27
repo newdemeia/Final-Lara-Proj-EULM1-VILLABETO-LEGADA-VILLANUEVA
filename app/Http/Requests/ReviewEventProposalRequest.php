@@ -18,6 +18,8 @@ class ReviewEventProposalRequest extends FormRequest
         return [
             'status' => ['required', Rule::in([EventProposal::APPROVED, EventProposal::REJECTED])],
             'remarks' => ['nullable', 'required_if:status,rejected', 'string', 'max:2000'],
+            'start_time' => ['nullable', 'required_with:end_time', 'date_format:H:i'],
+            'end_time' => ['nullable', 'required_with:start_time', 'date_format:H:i', 'after:start_time'],
         ];
     }
 }

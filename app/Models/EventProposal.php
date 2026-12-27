@@ -1,8 +1,8 @@
-
 <?php
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class EventProposal extends Model
 {
-    use HasFactory;
+    use BelongsToOrganization, HasFactory;
 
     public const PENDING = 'pending';
     public const APPROVED = 'approved';

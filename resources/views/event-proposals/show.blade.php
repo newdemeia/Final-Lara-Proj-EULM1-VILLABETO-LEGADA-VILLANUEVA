@@ -24,9 +24,17 @@
                 <p class="mt-2 whitespace-pre-line text-gray-700">{{ $proposal->remarks ?: 'No remarks.' }}</p>
             </div>
             @if ($proposal->event_exists)
-                <p class="rounded-lg bg-green-50 p-3 text-sm text-green-800">This proposal is linked to an event. It cannot be edited or deleted.</p>
+                <p class="rounded-lg bg-green-50 p-3 text-sm text-green-800">This proposal is linked to an event. It cannot be edited or deleted.
+                    @if ($proposal->event)<a class="font-semibold underline" href="{{ route('events.show', $proposal->event) }}">View event</a>@endif
+                </p>
             @elseif ($proposal->status === 'approved')
                 <p class="rounded-lg bg-green-50 p-3 text-sm text-green-800">Approved and ready for event scheduling.</p>
+                @if (auth()->user()->isAdmin())
+                    <form method="POST" action="{{ route('event-proposals.schedule', $proposal) }}">
+                        @csrf
+                        <button class="rounded-lg bg-green-800 px-4 py-2 text-sm font-semibold text-white">Create event</button>
+                    </form>
+                @endif
             @endif
             <div class="flex flex-wrap gap-3 border-t border-gray-200 pt-5">
                 @if (in_array($proposal->status, ['pending', 'rejected']) && !$proposal->event_exists)
@@ -56,6 +64,14 @@
                         <label for="remarks" class="mb-1 block text-sm font-semibold text-gray-700">Remarks <span id="remarks-hint" class="font-normal text-gray-500">(required for rejection)</span></label>
                         <textarea id="remarks" name="remarks" maxlength="2000" rows="4" class="w-full rounded-lg border-gray-300 focus:border-green-600 focus:ring-green-600">{{ old('remarks') }}</textarea>
                         @error('remarks') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        @foreach (['start_time' => ['Event starts', '09:00'], 'end_time' => ['Event ends', '17:00']] as $name => [$label, $default])
+                            <label class="text-sm font-semibold text-gray-700">{{ $label }}
+                                <input type="time" name="{{ $name }}" value="{{ old($name, $default) }}" class="mt-1 block rounded-lg border-gray-300">
+                                @error($name) <span class="block text-red-600">{{ $message }}</span> @enderror
+                            </label>
+                        @endforeach
                     </div>
                     <button type="submit" class="rounded-lg bg-green-800 px-4 py-3 text-sm font-semibold text-white hover:bg-green-900">Save decision</button>
                 </form>
