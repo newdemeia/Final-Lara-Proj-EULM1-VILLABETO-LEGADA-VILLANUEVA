@@ -234,6 +234,7 @@ My contribution establishes the core OrgTrack application foundation, including 
 
 This foundation supports integration with the event proposal, event management, membership, and attendance modules developed collaboratively by the team.
 
+
 ## Screenshots
 
 ### Organization Management
