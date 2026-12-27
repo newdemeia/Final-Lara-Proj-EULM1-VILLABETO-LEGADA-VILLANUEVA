@@ -1,4 +1,3 @@
-
 <x-app-layout>
     <style>
         .dash-page {
@@ -408,13 +407,14 @@
             ];
         @endphp
 
-        @foreach ($cards as [$label, $value, $foot, $route])
-            <a class="dash-card" href="{{ route($route) }}" style="text-decoration:none">
-                <p class="dash-card-label">{{ $label }}</p>
-                <p class="dash-card-number">{{ number_format($value) }}</p>
-                <p class="dash-card-foot">{{ $foot }}</p>
-            </a>
-        @endforeach
+        <section class="dash-stats" aria-label="Statistics">
+            @foreach ($cards as [$label, $value, $foot, $route])
+                <a class="dash-card" href="{{ route($route) }}" style="text-decoration:none">
+                    <p class="dash-card-label">{{ $label }}</p>
+                    <p class="dash-card-number">{{ number_format($value) }}</p>
+                    <p class="dash-card-foot">{{ $foot }}</p>
+                </a>
+            @endforeach
         </section>
 
         <section class="dash-panels">
