@@ -67,6 +67,20 @@
             </a>
         @endif
 
+          @if (Route::has('attendances.index'))
+            <a href="{{ route('attendances.index') }}"
+               class="ot-nav-link {{ request()->routeIs('attendances.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M8 3v3M16 3v3M4 8h16"></path>
+                    <rect x="4" y="5" width="16" height="16" rx="2"></rect>
+                    <path d="m8 14 2.5 2.5L16 11"></path>
+                </svg>
+                Attendance Records
+            </a>
+        @endif
+
         <a href="{{ route('profile.edit') }}"
            class="ot-nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
