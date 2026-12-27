@@ -1,3 +1,4 @@
+
 <?php
 
 namespace Database\Seeders;
@@ -18,5 +19,7 @@ class DatabaseSeeder extends Seeder
                 'role' => 'admin',
             ]
         );
+
+        $this->call(EventProposalSeeder::class);
     }
 }

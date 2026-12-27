@@ -2,6 +2,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EventProposalController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\EnsureUserIsAdmin;
@@ -37,5 +38,25 @@ Route::get('/admin', function () {
 // Organization management — administrators only
 Route::resource('organizations', OrganizationController::class)
     ->middleware(['auth', EnsureUserIsAdmin::class]);
+
+// Member 2: Event Proposal Management — authenticated users.
+Route::middleware('auth')->group(function () {
+    Route::resource('event-proposals', EventProposalController::class)
+        ->parameters(['event-proposals' => 'eventProposal'])
+        ->except(['destroy']);
+
+    // Only administrators can review or delete proposals.
+    Route::middleware(EnsureUserIsAdmin::class)->group(function () {
+        Route::patch(
+            'event-proposals/{eventProposal}/review',
+            [EventProposalController::class, 'review']
+        )->name('event-proposals.review');
+
+        Route::delete(
+            'event-proposals/{eventProposal}',
+            [EventProposalController::class, 'destroy']
+        )->name('event-proposals.destroy');
+    });
+});
 
 require __DIR__.'/auth.php';

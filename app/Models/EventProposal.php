@@ -1,3 +1,4 @@
+
 <?php
 
 namespace App\Models;
@@ -10,6 +11,16 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class EventProposal extends Model
 {
     use HasFactory;
+
+    public const PENDING = 'pending';
+    public const APPROVED = 'approved';
+    public const REJECTED = 'rejected';
+
+    public const STATUSES = [
+        self::PENDING,
+        self::APPROVED,
+        self::REJECTED,
+    ];
 
     protected $table = 'event_proposals';
 

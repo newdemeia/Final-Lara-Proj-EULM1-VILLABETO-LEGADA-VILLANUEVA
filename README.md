@@ -240,6 +240,12 @@ This foundation supports integration with the event proposal, event management, 
 
 ![OrgTrack Organizations](public/images/screenshots/organizations.png)
 
-**Member 2**
+The remaining modules and their integrations can be developed by the other team members and combined with this foundation through Git collaboration.
 
-**Member 3**
+## Member 2 module
+
+See [Event Proposal Management](docs/member2-villanueva.md) for scope, setup, demo accounts, routes, integration and tests.
+
+## Member 3
+
+Event management and other assigned functionality will be documented here as the module is integrated.
