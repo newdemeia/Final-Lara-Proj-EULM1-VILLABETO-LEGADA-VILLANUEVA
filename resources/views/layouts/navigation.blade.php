@@ -33,28 +33,58 @@
         </a>
 
         @if (auth()->user()->isAdmin())
-            <a href="{{ route('admin.dashboard') }}"
-               class="ot-nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+            <a href="{{ route('organizations.index') }}"
+               class="ot-nav-link {{ request()->routeIs('organizations.*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3 20 7v5c0 5-3.4 7.8-8 9-4.6-1.2-8-4-8-9V7l8-4Z"></path>
-                    <path d="m9 12 2 2 4-4"></path>
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"></path>
                 </svg>
-                Admin Panel
+                Organizations
             </a>
-
-            @if (Route::has('organizations.index'))
-                <a href="{{ route('organizations.index') }}"
-                   class="ot-nav-link {{ request()->routeIs('organizations.*') ? 'active' : '' }}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"></path>
-                    </svg>
-                    Organizations
-                </a>
-            @endif
+            <a href="{{ route('officer-accounts.index') }}"
+               class="ot-nav-link {{ request()->routeIs('officer-accounts.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M17 8v6M20 11h-6"></path>
+                </svg>
+                Officer Accounts
+            </a>
         @endif
 
+        @if (auth()->user()->isAdmin() || auth()->user()->org_id !== null)
+            <a href="{{ route('event-proposals.index') }}"
+               class="ot-nav-link {{ request()->routeIs('event-proposals.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 3h9l3 3v15H6zM14 3v5h5M9 12h6M9 16h6"></path>
+                </svg>
+                Event Proposals
+            </a>
+            <a href="{{ route('events.index') }}"
+               class="ot-nav-link {{ request()->routeIs('events.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1ZM8 3v4M16 3v4M4 10h16"></path>
+                </svg>
+                Events
+            </a>
+            <a href="{{ route('attendances.index') }}"
+               class="ot-nav-link {{ request()->routeIs('attendances.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16v17H4zM8 13l2.5 2.5L16 10M8 3v3M16 3v3"></path>
+                </svg>
+                Attendance Records
+            </a>
+            <a href="{{ route('members.index') }}"
+               class="ot-nav-link {{ request()->routeIs('members.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 7M18 14a7 7 0 0 1 4 7"></path>
+                </svg>
+                Members
+            </a>
+        @endif
         <a href="{{ route('profile.edit') }}"
            class="ot-nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"

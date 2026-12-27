@@ -66,4 +66,15 @@ class Organization extends Model
             'org_id'
         );
     }
+
+    public function members(): HasMany
+    {
+        return $this->hasMany(Member::class, 'org_id', 'org_id');
+    }
+
+    /** Sign-in accounts assigned to this organization. */
+    public function users(): HasMany
+    {
+        return $this->hasMany(User::class, 'org_id', 'org_id');
+    }
 }

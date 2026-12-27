@@ -14,7 +14,7 @@ class OrganizationController extends Controller
     {
         $organizations = Organization::query()
             ->with('admin')
-            ->withCount(['officers', 'events'])
+            ->withCount(['users as officers_count', 'events'])
             ->when($request->filled('search'), function ($query) use ($request) {
                 $search = $request->input('search');
 
@@ -73,7 +73,7 @@ class OrganizationController extends Controller
 
     public function show(Organization $organization): View
     {
-        $organization->load(['admin', 'officers', 'events']);
+        $organization->load(['admin', 'users'])->loadCount(['members', 'events', 'eventProposals']);
 
         return view('organizations.show', compact('organization'));
     }
