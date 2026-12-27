@@ -9,16 +9,18 @@
 
         <section class="grid gap-5 rounded-xl bg-white shadow-sm ring-1 ring-gray-200 p-6 sm:grid-cols-3">
             <div><p class="text-sm text-gray-500">Venue</p><p class="font-semibold">{{ $event->venue }}</p></div>
-            <div><p class="text-sm text-gray-500">Schedule</p><p class="font-semibold">{{ $event->start_at->format('M d, Y g:i A') }} – {{ $event->end_at->format('g:i A') }}</p></div>
+            <div><p class="text-sm text-gray-500">Schedule</p><p class="font-semibold">{{ $event->start_at->format('M d, Y g:i A') }} – {{ $event->end_at->format('M d, Y g:i A') }}</p></div>
             <div><p class="text-sm text-gray-500">Status</p><p class="font-semibold">{{ ucfirst($event->status) }}</p></div>
-            @foreach (\App\Models\Attendance::STATUSES as $status)
+            @foreach (['present', 'late', 'excused', 'absent'] as $status)
                 <div><p class="text-sm text-gray-500">{{ ucfirst($status) }}</p><p class="text-2xl font-bold">{{ $event->{$status.'_count'} }}</p></div>
             @endforeach
         </section>
 
         <div class="flex flex-wrap gap-3">
             <a href="{{ route('events.index') }}" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold">← All events</a>
-            <a href="{{ route('attendances.index', ['event_id' => $event->event_id]) }}" class="rounded-lg bg-green-800 px-4 py-2 text-sm font-semibold text-white hover:bg-green-900">Manage attendance</a>
+            @if (Route::has('attendances.index'))
+                <a href="{{ route('attendances.index', ['event_id' => $event->event_id]) }}" class="rounded-lg bg-green-800 px-4 py-2 text-sm font-semibold text-white hover:bg-green-900">Manage attendance</a>
+            @endif
             @if (auth()->user()->isAdmin())
                 <a href="{{ route('events.edit', $event) }}" class="rounded-lg bg-green-800 px-4 py-2 text-sm font-semibold text-white hover:bg-green-900">Edit event</a>
                 <form method="POST" action="{{ route('events.destroy', $event) }}" onsubmit="return confirm('Delete this event?');">

@@ -2,6 +2,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventProposalController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\ProfileController;
@@ -45,8 +46,17 @@ Route::middleware('auth')->group(function () {
         ->parameters(['event-proposals' => 'eventProposal'])
         ->except(['destroy']);
 
+    Route::resource('events', EventController::class)->only(['index', 'show']);
+
     // Only administrators can review or delete proposals.
     Route::middleware(EnsureUserIsAdmin::class)->group(function () {
+        Route::resource('events', EventController::class)->only(['edit', 'update', 'destroy']);
+
+        Route::post(
+            'event-proposals/{eventProposal}/schedule',
+            [EventProposalController::class, 'schedule']
+        )->name('event-proposals.schedule');
+
         Route::patch(
             'event-proposals/{eventProposal}/review',
             [EventProposalController::class, 'review']

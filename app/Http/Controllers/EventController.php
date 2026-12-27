@@ -15,6 +15,9 @@ class EventController extends Controller
     {
         $user = $request->user();
 
+        abort_unless($user->isAdmin() || $user->org_id !== null, 403,
+            'Your account is not assigned to an organization.');
+
         $filters = $request->validate([
             'org_id' => ['nullable', 'integer'],
             'status' => ['nullable', Rule::in(Event::STATUSES)],
