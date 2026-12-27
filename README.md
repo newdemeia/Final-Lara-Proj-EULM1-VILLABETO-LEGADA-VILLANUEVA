@@ -240,11 +240,8 @@ This foundation supports integration with the event proposal, event management, 
 
 ![OrgTrack Organizations](public/images/screenshots/organizations.png)
 
-**Member 2**
+The remaining modules and their integrations can be developed by the other team members and combined with this foundation through Git collaboration.
 
-<<<<<<< Updated upstream
-**Member 3**
-=======
 ## Member 2 module
 
 See [Event Proposal Management](docs/member2-villanueva.md) for scope, setup, demo accounts, routes, integration and tests.
@@ -252,17 +249,3 @@ See [Event Proposal Management](docs/member2-villanueva.md) for scope, setup, de
 ## Member 3
 
 Event management and other assigned functionality will be documented here as the module is integrated.
-
-## Roles and organization access
-
-| Role | Sees | Can do |
-|---|---|---|
-| LCO Administrator (`users.role = admin`) | All organizations | Review proposals, edit events, assign officer accounts, manage attendance and members |
-| Officer (`staff` with `org_id`) | Only their organization | Submit and edit own proposals, record attendance, manage member list |
-| Unassigned account | Nothing | Waits for the administrator |
-
-After pulling these changes run `php artisan migrate`, then assign each officer under **Officer Accounts**.
-Approving a proposal creates its event.
-
-When adding a new page that reads organization data, query it with `Model::visibleTo($user)` and check single records with `$user->canAccessOrganization($orgId)`.
->>>>>>> Stashed changes
