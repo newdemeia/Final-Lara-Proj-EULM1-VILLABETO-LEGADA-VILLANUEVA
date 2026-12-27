@@ -1,3 +1,4 @@
+
 <?php
 
 namespace Database\Seeders;
@@ -13,8 +14,8 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@schoolorg.test'],
             [
-                'name' => 'OrgSync Administrator',
-                'password' => Hash::make('OrgSyncAdmin123!'),
+                'name' => 'OrgTrack Administrator',
+                'password' => Hash::make('OrgTrackAdmin123!'),
                 'role' => 'admin',
             ]
         );

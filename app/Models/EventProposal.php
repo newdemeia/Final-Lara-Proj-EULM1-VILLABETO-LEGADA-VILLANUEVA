@@ -1,3 +1,4 @@
+
 <?php
 
 namespace App\Models;
@@ -15,7 +16,11 @@ class EventProposal extends Model
     public const APPROVED = 'approved';
     public const REJECTED = 'rejected';
 
-    public const STATUSES = [self::PENDING, self::APPROVED, self::REJECTED];
+    public const STATUSES = [
+        self::PENDING,
+        self::APPROVED,
+        self::REJECTED,
+    ];
 
     protected $table = 'event_proposals';
 

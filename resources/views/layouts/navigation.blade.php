@@ -55,6 +55,7 @@
             @endif
         @endif
 
+
         @if (Route::has('event-proposals.index'))
             <a href="{{ route('event-proposals.index') }}"
                class="ot-nav-link {{ request()->routeIs('event-proposals.*') ? 'active' : '' }}">

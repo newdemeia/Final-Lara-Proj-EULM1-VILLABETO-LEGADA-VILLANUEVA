@@ -39,17 +39,23 @@ Route::get('/admin', function () {
 Route::resource('organizations', OrganizationController::class)
     ->middleware(['auth', EnsureUserIsAdmin::class]);
 
-// Member 2: Event Proposal Management — both authenticated roles.
+// Member 2: Event Proposal Management — authenticated users.
 Route::middleware('auth')->group(function () {
     Route::resource('event-proposals', EventProposalController::class)
         ->parameters(['event-proposals' => 'eventProposal'])
         ->except(['destroy']);
 
+    // Only administrators can review or delete proposals.
     Route::middleware(EnsureUserIsAdmin::class)->group(function () {
-        Route::patch('event-proposals/{eventProposal}/review', [EventProposalController::class, 'review'])
-            ->name('event-proposals.review');
-        Route::delete('event-proposals/{eventProposal}', [EventProposalController::class, 'destroy'])
-            ->name('event-proposals.destroy');
+        Route::patch(
+            'event-proposals/{eventProposal}/review',
+            [EventProposalController::class, 'review']
+        )->name('event-proposals.review');
+
+        Route::delete(
+            'event-proposals/{eventProposal}',
+            [EventProposalController::class, 'destroy']
+        )->name('event-proposals.destroy');
     });
 });
 
