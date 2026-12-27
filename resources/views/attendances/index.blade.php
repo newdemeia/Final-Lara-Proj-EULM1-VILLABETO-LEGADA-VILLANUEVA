@@ -25,6 +25,24 @@
             </div>
         @endif
 
+        <form method="GET" class="flex flex-wrap gap-3 rounded-xl bg-white shadow-sm ring-1 ring-gray-200 p-4">
+            @if (auth()->user()->isAdmin())
+                <select name="org_id" aria-label="Organization" class="rounded-lg border-gray-300 text-sm focus:border-green-600 focus:ring-green-600" >
+                    <option value="">All organizations</option>
+                    @foreach ($organizations as $organization)
+                        <option value="{{ $organization->org_id }}" @selected((string) request('org_id') === (string) $organization->org_id)>{{ $organization->org_name }}</option>
+                    @endforeach
+                </select>
+            @endif
+            <select name="event_id" aria-label="Event" class="rounded-lg border-gray-300 text-sm focus:border-green-600 focus:ring-green-600">
+                <option value="">All events</option>
+                @foreach ($events as $event)
+                    <option value="{{ $event->event_id }}" @selected((string) request('event_id') === (string) $event->event_id)>{{ $event->title }}</option>
+                @endforeach
+            </select>
+            <button class="rounded-lg bg-green-800 px-4 py-2 text-sm font-semibold text-white hover:bg-green-900">Apply filters</button>
+        </form>
+
         {{-- Attendance Table --}}
         <section class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-gray-200">
 
@@ -69,7 +87,7 @@
                                     </td>
 
                                     <td class="px-5 py-4 text-gray-700">
-                                        {{ $attendance->recorder?->username ?? 'Unavailable' }}
+                                        {{ $attendance->recorder?->display_name ?? 'Unavailable' }}
                                     </td>
 
                                     <td class="whitespace-nowrap px-5 py-4 text-gray-700">

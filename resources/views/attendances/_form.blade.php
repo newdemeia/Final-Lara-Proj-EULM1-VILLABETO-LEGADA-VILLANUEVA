@@ -21,35 +21,12 @@
             @foreach ($events as $event)
                 <option value="{{ $event->event_id }}"
                     @selected((string) old('event_id', $attendance->event_id ?? '') === (string) $event->event_id)>
-                    {{ $event->title }}
+                    {{ $event->title }} ({{ $event->start_at->format('M d, Y') }})
                 </option>
             @endforeach
         </select>
 
         @error('event_id')
-            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-        @enderror
-    </div>
-
-    {{-- Recorded By --}}
-    <div>
-        <label for="recorded_by" class="mb-1 block text-sm font-semibold text-gray-700">
-            Recorded By
-        </label>
-
-        <select name="recorded_by" id="recorded_by" required
-                class="w-full rounded-lg border-gray-300 text-sm focus:border-green-600 focus:ring-green-600">
-            <option value="">Select an account</option>
-
-            @foreach ($accounts as $account)
-                <option value="{{ $account->account_id }}"
-                    @selected((string) old('recorded_by', $attendance->recorded_by ?? '') === (string) $account->account_id)>
-                    {{ $account->username }}
-                </option>
-            @endforeach
-        </select>
-
-        @error('recorded_by')
             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
         @enderror
     </div>

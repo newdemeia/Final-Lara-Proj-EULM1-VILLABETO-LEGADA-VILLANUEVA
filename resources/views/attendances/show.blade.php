@@ -65,7 +65,7 @@
                 <div>
                     <p class="text-sm text-gray-500">Recorded By</p>
                     <p class="mt-1 font-semibold text-gray-900">
-                        {{ $attendance->recorder?->username ?? 'Unavailable' }}
+                        {{ $attendance->recorder?->display_name ?? 'Unavailable' }}
                     </p>
                 </div>
 

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Attendance extends Model
 {
     use HasFactory;
+
+    public const STATUSES = ['present', 'late', 'excused', 'absent'];
 
     protected $table = 'attendances';
 
@@ -30,6 +33,14 @@ class Attendance extends Model
             'time_in' => 'datetime',
             'time_out' => 'datetime',
         ];
+    }
+
+    /** Attendance has no org_id of its own; it is inherited from the event. */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        return $user->isAdmin()
+            ? $query
+            : $query->whereHas('event', fn (Builder $event) => $event->visibleTo($user));
     }
 
     public function event(): BelongsTo
