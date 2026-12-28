@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\DashboardController;
@@ -6,6 +5,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventProposalController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AttendanceController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -42,6 +42,9 @@ Route::resource('organizations', OrganizationController::class)
 
 // Member 2: Event Proposal Management — authenticated users.
 Route::middleware('auth')->group(function () {
+        // Member 3: Attendance Management — authenticated users.
+    Route::resource('attendances', AttendanceController::class);
+
     Route::resource('event-proposals', EventProposalController::class)
         ->parameters(['event-proposals' => 'eventProposal'])
         ->except(['destroy']);

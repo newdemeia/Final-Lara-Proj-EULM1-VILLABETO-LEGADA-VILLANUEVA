@@ -1,3 +1,4 @@
+```php
 <?php
 
 namespace App\Models;
@@ -48,8 +49,8 @@ class Event extends Model
             'org_id' => $proposal->org_id,
             'title' => $proposal->title,
             'venue' => $proposal->venue,
-            'start_at' => $date.' '.($startTime ?? '09:00'),
-            'end_at' => $date.' '.($endTime ?? '17:00'),
+            'start_at' => $date . ' ' . ($startTime ?? '09:00'),
+            'end_at' => $date . ' ' . ($endTime ?? '17:00'),
             'status' => 'scheduled',
         ]);
     }
@@ -81,3 +82,4 @@ class Event extends Model
         );
     }
 }
+```

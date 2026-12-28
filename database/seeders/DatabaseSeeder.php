@@ -23,5 +23,6 @@ class DatabaseSeeder extends Seeder
         $admin->save();
 
         $this->call(EventProposalSeeder::class);
+        $this->call(AttendanceSeeder::class);
     }
 }
