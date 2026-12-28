@@ -19,6 +19,9 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $this->call(EventProposalSeeder::class);
+        $this->call([
+            EventProposalSeeder::class,
+            AttendanceSeeder::class,
+        ]);
     }
 }

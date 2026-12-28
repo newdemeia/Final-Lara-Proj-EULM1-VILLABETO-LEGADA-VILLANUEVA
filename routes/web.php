@@ -17,12 +17,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Authenticated dashboard.
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
-// Profile management.
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
@@ -34,7 +32,7 @@ Route::middleware('auth')->group(function () {
         ->name('profile.destroy');
 });
 
-// Administrator dashboard and organization management.
+// Administrator-only pages and management actions.
 Route::middleware(['auth', EnsureUserIsAdmin::class])->group(function () {
     Route::get('/admin', function () {
         return view('admin.dashboard');
@@ -48,7 +46,6 @@ Route::middleware(['auth', EnsureUserIsAdmin::class])->group(function () {
     Route::patch('officer-accounts/{user}', [OfficerAccountController::class, 'update'])
         ->name('officer-accounts.update');
 
-    // Proposal review and scheduling are administrator-only.
     Route::patch(
         'event-proposals/{eventProposal}/review',
         [EventProposalController::class, 'review']
@@ -64,12 +61,11 @@ Route::middleware(['auth', EnsureUserIsAdmin::class])->group(function () {
         [EventProposalController::class, 'destroy']
     )->name('event-proposals.destroy');
 
-    // Administrators can manage existing events.
     Route::resource('events', EventController::class)
         ->only(['edit', 'update', 'destroy']);
 });
 
-// Organization workspace: members, proposals, events, and attendance.
+// Authenticated organization workspace.
 Route::middleware(['auth', EnsureUserCanUseWorkspace::class])->group(function () {
     Route::resource('members', MemberController::class)
         ->only(['index', 'store', 'destroy']);
@@ -84,5 +80,4 @@ Route::middleware(['auth', EnsureUserCanUseWorkspace::class])->group(function ()
         ->only(['index', 'show']);
 });
 
-// Breeze authentication routes.
 require __DIR__.'/auth.php';

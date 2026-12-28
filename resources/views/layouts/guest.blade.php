@@ -11,8 +11,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-     <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v=4">
-<link rel="shortcut icon" href="{{ asset('images/favicon.png') }}?v=4">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v=4">
+    <link rel="shortcut icon" href="{{ asset('images/favicon.png') }}?v=4">
 
     <style>
         * { box-sizing: border-box; }
@@ -25,16 +25,16 @@
         }
         a { color: inherit; text-decoration: none; }
         button, input { font: inherit; }
-       .auth-nav {
-    min-height: 82px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 4%;
-    background: rgba(255, 255, 255, .92);
-    border-bottom: 1px solid #e8ede8;
-    width: 100%;
-}
+        .auth-nav {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4%;
+            background: rgba(255, 255, 255, .92);
+            border-bottom: 1px solid #e8ede8;
+            width: 100%;
+        }
         .brand { display: flex; align-items: center; gap: 11px; }
         .brand-mark {
             width: 43px; height: 43px; display: grid; place-items: center;
@@ -44,20 +44,20 @@
         .brand-name { font: 800 22px 'Manrope', sans-serif; letter-spacing: -.8px; }
         .brand-name span { color: #37835b; }
         .nav-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-left: auto;
-    text-align: right;
-    font-size: 14px;
-    color: #647168;
-    white-space: nowrap;
-}
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-left: auto;
+            text-align: right;
+            font-size: 14px;
+            color: #647168;
+            white-space: nowrap;
+        }
 
-.nav-link strong {
-    color: #245c40;
-}
+        .nav-link strong {
+            color: #245c40;
+        }
         .auth-shell {
             min-height: calc(100vh - 82px); padding: 54px 6%;
             display: flex; align-items: center; justify-content: center;
@@ -162,45 +162,45 @@
             .nav-link { font-size: 12px; }
             .auth-form { padding: 27px 19px; }
         }
-.brand-logo {
-    width: 44px;
-    height: 44px;
-    object-fit: contain;
-    display: block;
-    flex-shrink: 0;
-}
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        }
     </style>
 </head>
 <body>
     <header class="auth-nav">
+        <a href="{{ url('/') }}" class="brand" aria-label="OrgTrack home">
+            <img
+                src="{{ asset('images/orgtrack-logo.png') }}"
+                alt="OrgTrack Logo"
+                class="brand-logo"
+            >
+            <span class="brand-name">Org<span>Track</span></span>
+        </a>
 
-<header class="auth-nav">
-    <a href="{{ url('/') }}" class="brand" aria-label="OrgTrack home">
-        <img
-    src="{{ asset('images/orgtrack-logo.png') }}"
-    alt="OrgTrack Logo"
-    style="width: 43px; height: 43px; object-fit: contain;"
->
-        <span class="brand-name">Org<span>Track</span></span>
-    </a>
-
-    <a class="nav-link" href="{{ request()->routeIs('login') ? route('register') : route('login') }}">
-        {{ request()->routeIs('login') ? 'New to OrgTrack?' : 'Already have an account?' }}
-        <strong>{{ request()->routeIs('login') ? 'Create account' : 'Sign in' }}</strong>
-    </a>
-</header>
-
+        <a class="nav-link" href="{{ request()->routeIs('login') ? route('register') : route('login') }}">
+            {{ request()->routeIs('login') ? 'New to OrgTrack?' : 'Already have an account?' }}
+            <strong>{{ request()->routeIs('login') ? 'Create account' : 'Sign in' }}</strong>
+        </a>
+    </header>
     </header>
 
     <main class="auth-shell">
         <div class="auth-grid">
             <aside class="auth-aside">
                 <div class="aside-brand">
+ <div class="aside-brand">
                     <img
-    src="{{ asset('images/orgtrack-logo.png') }}"
-    alt="OrgTrack Logo"
-    style="width: 43px; height: 43px; object-fit: contain;"
->
+                        src="{{ asset('images/orgtrack-logo.png') }}"
+                        alt="OrgTrack Logo"
+                        class="brand-logo"
+                    >
+                    <span>OrgTrack</span>
+                </div>
                     <span>OrgTrack</span>
                 </div>
 

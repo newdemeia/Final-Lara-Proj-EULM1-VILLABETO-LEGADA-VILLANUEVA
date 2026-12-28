@@ -19,4 +19,18 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+
+# Local database files
+/database/*.sqlite
+/database/*.sqlite3
+
+# Generated logs and runtime files
+/storage/logs/*
+!/storage/logs/.gitignore
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+
 config.bat
