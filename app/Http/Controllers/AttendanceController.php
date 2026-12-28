@@ -22,7 +22,7 @@ class AttendanceController extends Controller
             'org_id' => ['nullable', 'integer'],
         ]);
 
-        $attendances = Attendance::visibleTo($user)
+        $attendances = Attendance::query()->visibleTo($user)
             ->with(['event.organization', 'recorder'])
             ->when($filters['event_id'] ?? null, fn ($query, $id) => $query->where('event_id', $id))
             ->when(
