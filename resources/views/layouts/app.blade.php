@@ -252,7 +252,7 @@
                     <div>
                         <div class="ot-user-name">{{ auth()->user()->name }}</div>
                         <div class="ot-user-role">
-                            {{ auth()->user()->isAdmin() ? 'Administrator' : 'Org Officer' }}
+                            {{ auth()->user()->isAdmin() ? 'LCO Administrator' : (auth()->user()->organization?->org_name ? auth()->user()->organization->org_name.' officer' : 'Not yet assigned') }}
                         </div>
                     </div>
                 </div>
@@ -261,6 +261,10 @@
 
         <div class="ot-content">
             <main>
+                @isset($header)
+                    <div class="mb-6">{{ $header }}</div>
+                @endisset
+
                 {{ $slot }}
             </main>
         </div>
