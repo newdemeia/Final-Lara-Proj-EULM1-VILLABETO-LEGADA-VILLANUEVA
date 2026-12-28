@@ -13,21 +13,12 @@ class EventProposalSeeder extends Seeder
 {
     public function run(): void
     {
-        // Local demonstration data only; this links the existing seeded Laravel admin.
+        // This record is for proposal-review metadata, not Laravel login.
         $admin = LcoAdmin::firstOrCreate(
             ['username' => 'admin@schoolorg.test'],
             [
-                'full_name' => 'Demo LCO Administrator',
-                'password_hash' => Hash::make('OrgSyncAdmin123!'),
-            ]
-        );
-
-        User::firstOrCreate(
-            ['email' => 'staff@schoolorg.test'],
-            [
-                'name' => 'OrgTrack Demo Staff',
-                'password' => Hash::make('OrgTrackStaff123!'),
-                'role' => 'staff',
+                'full_name' => 'OrgTrack Administrator',
+                'password_hash' => Hash::make('OrgTrackAdmin123!'),
             ]
         );
 
@@ -36,9 +27,34 @@ class EventProposalSeeder extends Seeder
             'OrgTrack Demo Student Volunteers',
             'OrgTrack Demo Arts Council',
         ])->map(fn ($name) => Organization::firstOrCreate(
-            ['org_name' => $name, 'admin_id' => $admin->admin_id],
-            ['description' => 'Synthetic demonstration organization.', 'status' => 'approved']
-        ));
+            [
+                'org_name' => $name,
+                'admin_id' => $admin->admin_id,
+            ],
+            [
+                'description' => 'Synthetic demonstration organization.',
+                'status' => 'approved',
+            ]
+        ))->values();
+
+        // Create the demo officer without overwriting an existing password.
+        $staff = User::firstOrNew([
+            'email' => 'staff@schoolorg.test',
+        ]);
+
+        if (!$staff->exists) {
+            $staff->name = 'OrgTrack Demo Officer';
+            $staff->password = Hash::make('OrgTrackStaff123!');
+        }
+
+        $staff->role = 'staff';
+
+        // Assign an organization only when the account has none.
+        if ($staff->org_id === null) {
+            $staff->org_id = $organizations->first()->org_id;
+        }
+
+        $staff->save();
 
         $activities = [
             ['Student Leadership Workshop', 'Conference Hall', 'pending'],
@@ -60,14 +76,19 @@ class EventProposalSeeder extends Seeder
             $reviewed = $status !== EventProposal::PENDING;
 
             EventProposal::firstOrCreate(
-                ['org_id' => $organization->org_id, 'title' => 'Demo: '.$title],
+                [
+                    'org_id' => $organization->org_id,
+                    'title' => 'Demo: '.$title,
+                ],
                 [
                     'venue' => $venue,
                     'proposed_date' => now()->addDays($index + 7)->toDateString(),
                     'status' => $status,
                     'reviewed_by' => $reviewed ? $admin->admin_id : null,
                     'reviewed_at' => $reviewed ? now() : null,
-                    'remarks' => $status === EventProposal::REJECTED ? 'Revise the activity plan and resubmit.' : null,
+                    'remarks' => $status === EventProposal::REJECTED
+                        ? 'Revise the activity plan and resubmit.'
+                        : null,
                 ]
             );
         }

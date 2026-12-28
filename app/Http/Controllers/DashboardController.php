@@ -5,17 +5,23 @@ use App\Models\Attendance;
 use App\Models\Event;
 use App\Models\EventProposal;
 use App\Models\Organization;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $organizationsCount = Organization::count();
-        $eventsCount = Event::count();
-        $attendanceCount = Attendance::count();
+        $user = $request->user();
+        $events = Event::visibleTo($user);
+        $proposals = EventProposal::visibleTo($user);
+        $organizationsCount = Organization::query()
+            ->when(!$user->isAdmin(), fn ($query) => $query->where('org_id', $user->org_id))
+            ->count();
+        $eventsCount = (clone $events)->count();
+        $attendanceCount = Attendance::whereIn('event_id', (clone $events)->select('event_id'))->count();
 
-        $pendingProposalCount = EventProposal::where(
+        $pendingProposalCount = (clone $proposals)->where(
             'status',
             'pending'
         )->count();
@@ -31,12 +37,12 @@ class DashboardController extends Controller
 
             $chartLabels[] = $month->format('M Y');
 
-            $chartData[] = Event::where('start_at', '>=', $month)
+            $chartData[] = (clone $events)->where('start_at', '>=', $month)
                 ->where('start_at', '<', $nextMonth)
                 ->count();
         }
 
-        $upcomingEvents = Event::where('start_at', '>=', now())
+        $upcomingEvents = (clone $events)->where('start_at', '>=', now())
             ->orderBy('start_at')
             ->take(5)
             ->get();

@@ -2,6 +2,7 @@
     @if ($organizations->isEmpty())
         <p role="alert" class="rounded-lg bg-amber-50 p-4 text-sm text-amber-800">No organizations exist yet. Ask an administrator to add one first.</p>
     @endif
+    @if (auth()->user()->isAdmin())
     <div>
         <label for="org_id" class="mb-1 block text-sm font-semibold text-gray-700">Organization *</label>
         <select id="org_id" name="org_id" required class="w-full rounded-lg border-gray-300 focus:border-green-600 focus:ring-green-600">
@@ -14,6 +15,9 @@
         </select>
         @error('org_id') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
     </div>
+    @else
+        <p class="text-sm text-gray-600">Organization: <strong>{{ $organizations->first()?->org_name }}</strong></p>
+    @endif
     <div>
         <label for="title" class="mb-1 block text-sm font-semibold text-gray-700">Event title *</label>
         <input id="title" name="title" required maxlength="255" value="{{ old('title', $proposal->title) }}" placeholder="e.g. Student Leadership Workshop"
