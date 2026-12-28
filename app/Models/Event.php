@@ -1,4 +1,3 @@
-```php
 <?php
 
 namespace App\Models;
@@ -49,37 +48,24 @@ class Event extends Model
             'org_id' => $proposal->org_id,
             'title' => $proposal->title,
             'venue' => $proposal->venue,
-            'start_at' => $date . ' ' . ($startTime ?? '09:00'),
-            'end_at' => $date . ' ' . ($endTime ?? '17:00'),
+            'start_at' => $date.' '.($startTime ?? '09:00'),
+            'end_at' => $date.' '.($endTime ?? '17:00'),
             'status' => 'scheduled',
         ]);
     }
 
     public function proposal(): BelongsTo
     {
-        return $this->belongsTo(
-            EventProposal::class,
-            'proposal_id',
-            'proposal_id'
-        );
+        return $this->belongsTo(EventProposal::class, 'proposal_id', 'proposal_id');
     }
 
     public function organization(): BelongsTo
     {
-        return $this->belongsTo(
-            Organization::class,
-            'org_id',
-            'org_id'
-        );
+        return $this->belongsTo(Organization::class, 'org_id', 'org_id');
     }
 
     public function attendances(): HasMany
     {
-        return $this->hasMany(
-            Attendance::class,
-            'event_id',
-            'event_id'
-        );
+        return $this->hasMany(Attendance::class, 'event_id', 'event_id');
     }
 }
-```

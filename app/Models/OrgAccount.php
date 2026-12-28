@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class OrgAccount extends Model
 {
@@ -30,10 +32,23 @@ class OrgAccount extends Model
 
     public function organization(): BelongsTo
     {
-        return $this->belongsTo(
-            Organization::class,
-            'org_id',
-            'org_id'
+        return $this->belongsTo(Organization::class, 'org_id', 'org_id');
+    }
+
+    public static function forRecorder(User $user, int $orgId): self
+    {
+        return self::firstOrCreate(
+            ['username' => $user->email.'#'.$orgId],
+            [
+                'org_id' => $orgId,
+                'password_hash' => Hash::make(Str::random(40)),
+                'is_active' => true,
+            ]
         );
+    }
+
+    public function getDisplayNameAttribute(): string
+    {
+        return preg_replace('/#\d+$/', '', $this->username);
     }
 }

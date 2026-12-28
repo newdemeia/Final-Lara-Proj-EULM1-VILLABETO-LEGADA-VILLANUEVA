@@ -20,6 +20,7 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
+
 # Local database files
 /database/*.sqlite
 /database/*.sqlite3
@@ -31,4 +32,5 @@ Thumbs.db
 /storage/framework/sessions/*
 /storage/framework/testing/*
 /storage/framework/views/*
+
 config.bat

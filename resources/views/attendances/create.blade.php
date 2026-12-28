@@ -1,30 +1,32 @@
-<x-app-layout>
-    <div class="mx-auto max-w-7xl space-y-6">
-
-        {{-- Page Header --}}
-        <div>
-            <h1 class="text-3xl font-extrabold tracking-tight text-green-900">
+﻿<x-app-layout>
+    <x-slot name="header">
+        <div class="flex items-center justify-between gap-3">
+            <h2 class="text-xl font-semibold text-gray-800">
                 Record Attendance
-            </h1>
-            <p class="mt-2 text-sm text-gray-500">
-                Add a student's attendance record for an organization event.
-            </p>
+            </h2>
+
+            <a href="{{ route('attendances.index') }}"
+               class="text-sm text-gray-600 hover:text-gray-900">
+                Back to Attendance Records
+            </a>
         </div>
+    </x-slot>
 
-        {{-- Validation Errors --}}
-        @if ($errors->any())
-            <div class="rounded-lg bg-red-100 p-4 text-sm text-red-700">
-                <p class="font-semibold">Please correct the following errors:</p>
-                <ul class="mt-2 list-inside list-disc">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+    <div class="py-8">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <h3 class="mb-2 text-lg font-semibold text-gray-900">
+                New Attendance Record
+            </h3>
 
-        {{-- Attendance Form --}}
-        @include('attendances._form')
+            <p class="mb-6 text-sm text-gray-600">
+                Select an event and enter the student's attendance details.
+            </p>
 
+            @include('event-proposals._flash')
+
+            @include('attendances._form', [
+                'events' => $events,
+            ])
+        </div>
     </div>
 </x-app-layout>

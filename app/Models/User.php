@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'role', 'org_id'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -33,8 +33,12 @@ class User extends Authenticatable
 
     public function canAccessOrganization(int|string|null $orgId): bool
     {
-        return $this->isAdmin() || ($this->org_id !== null
-            && $orgId !== null && (int) $this->org_id === (int) $orgId);
+        return $this->isAdmin()
+            || (
+                $this->org_id !== null
+                && $orgId !== null
+                && (int) $this->org_id === (int) $orgId
+            );
     }
 
     public function isAdmin(): bool

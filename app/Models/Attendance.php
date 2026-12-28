@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Attendance extends Model
 {
     use HasFactory;
+
+    public const STATUSES = ['present', 'late', 'excused', 'absent'];
 
     protected $table = 'attendances';
 
@@ -32,21 +35,23 @@ class Attendance extends Model
         ];
     }
 
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        return $user->isAdmin()
+            ? $query
+            : $query->whereHas(
+                'event',
+                fn (Builder $event) => $event->visibleTo($user)
+            );
+    }
+
     public function event(): BelongsTo
     {
-        return $this->belongsTo(
-            Event::class,
-            'event_id',
-            'event_id'
-        );
+        return $this->belongsTo(Event::class, 'event_id', 'event_id');
     }
 
     public function recorder(): BelongsTo
     {
-        return $this->belongsTo(
-            OrgAccount::class,
-            'recorded_by',
-            'account_id'
-        );
+        return $this->belongsTo(OrgAccount::class, 'recorded_by', 'account_id');
     }
 }

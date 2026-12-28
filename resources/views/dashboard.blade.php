@@ -1,4 +1,3 @@
-
 <x-app-layout>
     <style>
         .dash-page {
@@ -336,6 +335,18 @@
 
         .dash-action svg { width: 16px; height: 16px; }
 
+        .dash-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 25px; }
+        .dash-section { margin-top: 25px; }
+        .dash-table-wrap { overflow-x: auto; }
+        .dash-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+        .dash-table th, .dash-table td { padding: 10px 8px; border-bottom: 1px solid #edf0ed; vertical-align: top; }
+        .dash-table th { color: #87938a; font-size: 11px; text-transform: uppercase; }
+        .dash-table a { color: #1d7047; font-weight: 700; text-decoration: none; }
+        .dash-breakdown { display: flex; flex-wrap: wrap; gap: 22px; }
+        .dash-breakdown strong { display: block; font: 800 24px 'Plus Jakarta Sans', sans-serif; }
+        .dash-breakdown span { color: #87938a; font-size: 12px; }
+        @media (max-width: 850px) { .dash-row { grid-template-columns: minmax(0, 1fr); } }
+
         .dash-footer {
             padding: 26px 0 4px;
             color: #96a198;
@@ -371,70 +382,39 @@
     <div class="dash-page">
         <section class="dash-heading">
             <div>
-                <p class="dash-eyebrow">YOUR ORGANIZATION WORKSPACE</p>
-                <h1 class="dash-title">Welcome back, {{ auth()->user()->name }}.</h1>
+                <p class="dash-eyebrow">{{ $isAdmin ? 'LCO ADMINISTRATOR' : 'ORGANIZATION OFFICER' }}</p>
+                <h1 class="dash-title">{{ $isAdmin ? 'All organizations' : $organization->org_name }}</h1>
                 <p class="dash-description">
-                    Here's an overview of your campus organizations and activities.
+                    {{ $isAdmin
+                        ? 'System-wide activity and proposals awaiting your review.'
+                        : ($organization->description ?: 'No description provided.') }}
                 </p>
             </div>
 
-            {{ auth()->user()->isAdmin() ? 'Administrator' : '' }}
+            @unless ($isAdmin)
+                <span class="dash-account"><span class="dash-account-dot"></span>{{ ucfirst($organization->status) }}</span>
+            @endunless
         </section>
 
-        <section class="dash-stats" aria-label="System statistics">
-            <article class="dash-card">
-                <div class="dash-card-top">
-                    <p class="dash-card-label">Organizations</p>
-                    <span class="dash-card-icon dash-green">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/>
-                        </svg>
-                    </span>
-                </div>
-                <p class="dash-card-number">{{ number_format($organizationsCount) }}</p>
-                <p class="dash-card-foot">Registered campus organizations</p>
-            </article>
+        @php
+            $cards = [
+                $isAdmin
+                    ? ['Organizations', $organizationsCount, number_format($membersCount).' members across all organizations', 'organizations.index']
+                    : ['Members', $membersCount, 'People on your member list', 'members.index'],
+                [$isAdmin ? 'Total Events' : 'Approved Events', $eventsCount, 'Created from approved proposals', 'events.index'],
+                ['Attendance Records', $attendanceCount, 'Recorded attendance entries', 'attendances.index'],
+                ['Pending Proposals', $pendingProposalCount, 'Awaiting LCO review', 'event-proposals.index'],
+            ];
+        @endphp
 
-            <article class="dash-card">
-                <div class="dash-card-top">
-                    <p class="dash-card-label">Total Events</p>
-                    <span class="dash-card-icon dash-blue">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="5" width="18" height="16" rx="2"/>
-                            <path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/>
-                        </svg>
-                    </span>
-                </div>
-                <p class="dash-card-number">{{ number_format($eventsCount) }}</p>
-                <p class="dash-card-foot">Events recorded in OrgTrack</p>
-            </article>
-
-            <article class="dash-card">
-                <div class="dash-card-top">
-                    <p class="dash-card-label">Attendance Records</p>
-                    <span class="dash-card-icon dash-orange">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="9"/>
-                            <path d="m8 12 2.5 2.5L16 9"/>
-                        </svg>
-                    </span>
-                </div>
-                <p class="dash-card-number">{{ number_format($attendanceCount) }}</p>
-<p class="dash-card-foot">Recorded attendance entries</p>
-            </article>
-
-            <article class="dash-card">
-                <div class="dash-card-top">
-                    <p class="dash-card-label">Pending Proposals</p>
-                    <span class="dash-card-icon dash-purple">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
-                        </svg>
-                    </span>
-                </div>
-                <p class="dash-card-number">{{ number_format($pendingProposalCount) }}</p>
-                <p class="dash-card-foot">Proposals awaiting review</p>
-            </article>
+        <section class="dash-stats" aria-label="Statistics">
+            @foreach ($cards as [$label, $value, $foot, $route])
+                <a class="dash-card" href="{{ route($route) }}" style="text-decoration:none">
+                    <p class="dash-card-label">{{ $label }}</p>
+                    <p class="dash-card-number">{{ number_format($value) }}</p>
+                    <p class="dash-card-foot">{{ $foot }}</p>
+                </a>
+            @endforeach
         </section>
 
         <section class="dash-panels">
@@ -478,7 +458,7 @@
 
                             <div class="dash-event-info">
                                 <p class="dash-event-name">{{ $event->title }}</p>
-                                <p class="dash-event-venue">{{ $event->venue ?: 'Venue to be announced' }}</p>
+                                <p class="dash-event-venue">{{ $event->venue ?: 'Venue to be announced' }}@if ($isAdmin) · {{ $event->organization?->org_name }}@endif</p>
                                 <p class="dash-event-time">
                                     {{ \Illuminate\Support\Carbon::parse($event->start_at)->format('g:i A') }}
                                     ·
@@ -504,32 +484,90 @@
             </article>
         </section>
 
-        <section class="dash-quick">
-            <div>
-                <h2 class="dash-panel-title">Quick access</h2>
-                <p class="dash-panel-description">
-                    Jump to the sections available to your account.
-                </p>
-            </div>
+        <section class="dash-row">
+            <article class="dash-panel">
+                <h2 class="dash-panel-title">Proposal status</h2>
+                <div class="dash-breakdown" style="margin-top:16px">
+                    @foreach (\App\Models\EventProposal::STATUSES as $status)
+                        <div><strong>{{ $proposalStats[$status] ?? 0 }}</strong><span>{{ ucfirst($status) }}</span></div>
+                    @endforeach
+                </div>
+            </article>
 
-            <div class="dash-quick-links">
-                @if (auth()->user()->isAdmin())
-                    <a href="{{ route('admin.dashboard') }}" class="dash-action dash-action-primary">
-                        Admin panel →
-                    </a>
+            <article class="dash-panel">
+                <h2 class="dash-panel-title">Attendance breakdown</h2>
+                <div class="dash-breakdown" style="margin-top:16px">
+                    @foreach (\App\Models\Attendance::STATUSES as $status)
+                        <div><strong>{{ $attendanceStats[$status] ?? 0 }}</strong><span>{{ ucfirst($status) }}</span></div>
+                    @endforeach
+                </div>
+            </article>
+        </section>
 
-                    @if (Route::has('organizations.index'))
-                        <a href="{{ route('organizations.index') }}" class="dash-action">
-                            Manage organizations →
-                        </a>
-                    @endif
-                @endif
-
-                <a href="{{ route('profile.edit') }}" class="dash-action">
-                    My profile →
-                </a>
+        <section class="dash-panel dash-section">
+            <h2 class="dash-panel-title">{{ $isAdmin ? 'Proposals to review' : 'Your recent proposals' }}</h2>
+            <div class="dash-table-wrap">
+                <table class="dash-table">
+                    <thead><tr><th>Proposal</th>@if ($isAdmin)<th>Organization</th>@endif<th>Proposed date</th><th>Status</th><th>Remarks</th></tr></thead>
+                    <tbody>
+                        @forelse ($proposalList as $proposal)
+                            <tr>
+                                <td><a href="{{ route('event-proposals.show', $proposal) }}">{{ $proposal->title }}</a></td>
+                                @if ($isAdmin)<td>{{ $proposal->organization?->org_name }}</td>@endif
+                                <td>{{ $proposal->proposed_date->format('M d, Y') }}</td>
+                                <td>@include('event-proposals._status', ['status' => $proposal->status])</td>
+                                <td>{{ \Illuminate\Support\Str::limit($proposal->remarks, 80) ?: '—' }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="5">{{ $isAdmin ? 'Nothing is waiting for review.' : 'No proposals submitted yet.' }}</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
         </section>
+
+        <section class="dash-panel dash-section">
+            <h2 class="dash-panel-title">Recent attendance</h2>
+            <div class="dash-table-wrap">
+                <table class="dash-table">
+                    <thead><tr><th>Attendee</th><th>Event</th><th>Status</th></tr></thead>
+                    <tbody>
+                        @forelse ($recentAttendance as $attendance)
+                            <tr>
+                                <td><a href="{{ route('attendances.show', $attendance->attendance_id) }}">{{ $attendance->attendee_name }}</a></td>
+                                <td>{{ $attendance->event?->title }}</td>
+                                <td>{{ ucfirst($attendance->status) }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="3">No attendance recorded yet.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        @if ($isAdmin)
+            <section class="dash-panel dash-section">
+                <h2 class="dash-panel-title">Organizations</h2>
+                <div class="dash-table-wrap">
+                    <table class="dash-table">
+                        <thead><tr><th>Name</th><th>Members</th><th>Events</th><th>Pending proposals</th></tr></thead>
+                        <tbody>
+                            @forelse ($organizationSummaries as $summary)
+                                <tr>
+                                    <td><a href="{{ route('organizations.show', $summary) }}">{{ $summary->org_name }}</a></td>
+                                    <td>{{ $summary->members_count }}</td>
+                                    <td>{{ $summary->events_count }}</td>
+                                    <td>{{ $summary->pending_count }}</td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="4">No organizations yet.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        @endif
 
         <footer class="dash-footer">
             OrgTrack · Campus Organization Event Management System

@@ -3,121 +3,145 @@
 namespace App\Http\Controllers;
 
 use App\Models\Attendance;
+use App\Models\Event;
+use App\Models\OrgAccount;
+use App\Models\Organization;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class AttendanceController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index(): View
+    public function index(Request $request): View
     {
-        $attendances = Attendance::with(['event', 'recorder'])
-            ->orderByDesc('attendance_id')
-            ->paginate(10);
+        $user = $request->user();
 
-        return view('attendances.index', compact('attendances'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create(): View
-    {
-        $events = \App\Models\Event::orderByDesc('event_id')->get();
-
-        $accounts = \App\Models\OrgAccount::where('is_active', true)
-            ->orderBy('username')
-            ->get();
-
-        return view('attendances.create', compact('events', 'accounts'));
-    }
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request): \Illuminate\Http\RedirectResponse
-    {
-        $validated = $request->validate([
-            'event_id' => ['required', 'exists:events,event_id'],
-            'recorded_by' => ['required', 'exists:org_accounts,account_id'],
-            'student_no' => ['required', 'string', 'max:255'],
-            'attendee_name' => ['required', 'string', 'max:255'],
-            'time_in' => ['nullable', 'date'],
-            'time_out' => ['nullable', 'date', 'after_or_equal:time_in'],
-            'status' => ['required', 'in:present,absent,late,excused'],
+        $filters = $request->validate([
+            'event_id' => ['nullable', 'integer'],
+            'org_id' => ['nullable', 'integer'],
         ]);
 
-        Attendance::create($validated);
+        $attendances = Attendance::visibleTo($user)
+            ->with(['event.organization', 'recorder'])
+            ->when($filters['event_id'] ?? null, fn ($query, $id) => $query->where('event_id', $id))
+            ->when(
+                $user->isAdmin() ? ($filters['org_id'] ?? null) : null,
+                fn ($query, $id) => $query->whereHas('event', fn ($event) => $event->where('org_id', $id))
+            )
+            ->orderByDesc('attendance_id')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('attendances.index', [
+            'attendances' => $attendances,
+            'events' => Event::visibleTo($user)->orderByDesc('start_at')->get(),
+            'organizations' => $user->isAdmin() ? Organization::orderBy('org_name')->get() : collect(),
+        ]);
+    }
+
+    public function create(Request $request): View
+    {
+        return view('attendances.create', ['events' => $this->selectableEvents($request)]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $data = $this->validated($request);
+        $event = Event::findOrFail($data['event_id']);
+
+        Attendance::create([
+            ...$data,
+            'recorded_by' => OrgAccount::forRecorder($request->user(), $event->org_id)->account_id,
+        ]);
 
         return redirect()->route('attendances.index')
             ->with('success', 'Attendance recorded successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id): View
+    public function show(Request $request, string $id): View
     {
-        $attendance = Attendance::with(['event', 'recorder'])
-            ->findOrFail($id);
+        $attendance = $this->findAccessible($request, $id);
 
         return view('attendances.show', compact('attendance'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id): View
+    public function edit(Request $request, string $id): View
     {
-        $attendance = Attendance::findOrFail($id);
+        $attendance = $this->findAccessible($request, $id);
 
-        $events = \App\Models\Event::orderByDesc('event_id')->get();
-
-        $accounts = \App\Models\OrgAccount::where('is_active', true)
-            ->orderBy('username')
-            ->get();
-
-        return view('attendances.edit', compact(
-            'attendance',
-            'events',
-            'accounts'
-        ));
+        return view('attendances.edit', [
+            'attendance' => $attendance,
+            'events' => $this->selectableEvents($request, $attendance->event_id),
+        ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id): \Illuminate\Http\RedirectResponse
+    public function update(Request $request, string $id): RedirectResponse
     {
-        $attendance = Attendance::findOrFail($id);
+        $attendance = $this->findAccessible($request, $id);
+        $data = $this->validated($request, $attendance);
+        $event = Event::findOrFail($data['event_id']);
 
-        $validated = $request->validate([
-            'event_id' => ['required', 'exists:events,event_id'],
-            'recorded_by' => ['required', 'exists:org_accounts,account_id'],
-            'student_no' => ['required', 'string', 'max:255'],
-            'attendee_name' => ['required', 'string', 'max:255'],
-            'time_in' => ['nullable', 'date'],
-            'time_out' => ['nullable', 'date', 'after_or_equal:time_in'],
-            'status' => ['required', 'in:present,absent,late,excused'],
-        ]);
+        // The original recorder stays, unless the record moves to another organization.
+        if ((int) $event->org_id !== (int) $attendance->event->org_id) {
+            $data['recorded_by'] = OrgAccount::forRecorder($request->user(), $event->org_id)->account_id;
+        }
 
-        $attendance->update($validated);
+        $attendance->update($data);
 
         return redirect()->route('attendances.index')
             ->with('success', 'Attendance updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id): \Illuminate\Http\RedirectResponse
+    public function destroy(Request $request, string $id): RedirectResponse
     {
-        $attendance = Attendance::findOrFail($id);
-
-        $attendance->delete();
+        $this->findAccessible($request, $id)->delete();
 
         return redirect()->route('attendances.index')
             ->with('success', 'Attendance deleted successfully.');
+    }
+
+    private function findAccessible(Request $request, string $id): Attendance
+    {
+        $attendance = Attendance::with(['event', 'recorder'])->findOrFail($id);
+
+        abort_unless(
+            $request->user()->canAccessOrganization($attendance->event?->org_id),
+            403,
+            'You do not have permission to access this attendance record.'
+        );
+
+        return $attendance;
+    }
+
+    /** Cancelled events take no new attendance. */
+    private function selectableEvents(Request $request, ?int $currentId = null)
+    {
+        return Event::visibleTo($request->user())
+            ->where(fn ($query) => $query->where('status', '!=', 'cancelled')->orWhere('event_id', $currentId))
+            ->orderByDesc('start_at')
+            ->get();
+    }
+
+    private function validated(Request $request, ?Attendance $attendance = null): array
+    {
+        $allowed = $this->selectableEvents($request, $attendance?->event_id)->modelKeys();
+
+        return $request->validate([
+            'event_id' => ['required', 'integer', Rule::in($allowed)],
+            'student_no' => [
+                'required', 'string', 'max:255',
+                Rule::unique('attendances', 'student_no')
+                    ->where('event_id', $request->input('event_id'))
+                    ->ignore($attendance?->attendance_id, 'attendance_id'),
+            ],
+            'attendee_name' => ['required', 'string', 'max:255'],
+            'time_in' => ['nullable', 'date'],
+            'time_out' => ['nullable', 'date', 'after_or_equal:time_in'],
+            'status' => ['required', Rule::in(Attendance::STATUSES)],
+        ], [
+            'student_no.unique' => 'This student already has an attendance record for this event.',
+            'event_id.in' => 'Choose one of the events available to you.',
+        ]);
     }
 }

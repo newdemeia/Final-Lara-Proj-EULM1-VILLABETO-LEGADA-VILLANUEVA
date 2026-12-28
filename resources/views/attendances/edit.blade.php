@@ -1,30 +1,34 @@
-<x-app-layout>
-    <div class="mx-auto max-w-7xl space-y-6">
+﻿<x-app-layout>
+    <x-slot name="header">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-xl font-semibold leading-tight text-gray-800">
+                Edit Attendance Record
+            </h2>
 
-        {{-- Page Header --}}
-        <div>
-            <h1 class="text-3xl font-extrabold tracking-tight text-green-900">
-                Edit Attendance
-            </h1>
-            <p class="mt-2 text-sm text-gray-500">
-                Update the student's attendance information.
-            </p>
+            <a href="{{ route('attendances.show', $attendance->attendance_id) }}"
+               class="text-sm font-medium text-gray-600 hover:text-gray-900">
+                Back to Attendance Details
+            </a>
         </div>
+    </x-slot>
 
-        {{-- Validation Errors --}}
-        @if ($errors->any())
-            <div class="rounded-lg bg-red-100 p-4 text-sm text-red-700">
-                <p class="font-semibold">Please correct the following errors:</p>
-                <ul class="mt-2 list-inside list-disc">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+    <div class="py-8">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-900">
+                    Update Student Attendance
+                </h3>
+                <p class="mt-1 text-sm text-gray-600">
+                    Update the attendance information below and save your changes.
+                </p>
             </div>
-        @endif
 
-        {{-- Attendance Form --}}
-        @include('attendances._form')
+            @include('event-proposals._flash')
 
+            @include('attendances._form', [
+                'attendance' => $attendance,
+                'events' => $events,
+            ])
+        </div>
     </div>
 </x-app-layout>

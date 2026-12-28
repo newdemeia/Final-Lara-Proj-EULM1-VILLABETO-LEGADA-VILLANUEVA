@@ -1,9 +1,23 @@
-@if (auth()->user()->isAdmin() && !$proposal->event_exists)
-    <form method="POST" action="{{ route('event-proposals.destroy', $proposal) }}"
-          onsubmit="return confirm('Delete this event proposal? This action cannot be undone.');">
+﻿@if (
+    !$proposal->event_exists
+    && (
+        auth()->user()->isAdmin()
+        || in_array($proposal->status, ['pending', 'rejected'])
+    )
+)
+    <form
+        method="POST"
+        action="{{ route('event-proposals.destroy', $proposal) }}"
+        class="inline"
+        onsubmit="return confirm('Are you sure you want to delete this event proposal?');"
+    >
         @csrf
         @method('DELETE')
-        <button type="submit" class="rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50">
+
+        <button
+            type="submit"
+            class="font-semibold text-red-700 hover:underline"
+        >
             Delete
         </button>
     </form>

@@ -59,18 +59,25 @@
                     </div>
 
                     <div>
-                        <p class="text-sm text-gray-500">Number of Officers</p>
-                        <p class="mt-1 font-medium text-gray-900">
-                            {{ $organization->officers->count() }}
-                        </p>
+                        <p class="text-sm text-gray-500">Officer accounts</p>
+                        <p class="mt-1 font-medium text-gray-900">{{ $organization->users->pluck('name')->join(', ') ?: 'None assigned' }}</p>
                     </div>
 
                     <div>
-                        <p class="text-sm text-gray-500">Number of Events</p>
-                        <p class="mt-1 font-medium text-gray-900">
-                            {{ $organization->events->count() }}
-                        </p>
+                        <p class="text-sm text-gray-500">Members</p>
+                        <p class="mt-1 font-medium text-gray-900">{{ $organization->members_count }}</p>
                     </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">Events</p>
+                        <p class="mt-1 font-medium text-gray-900">{{ $organization->events_count }}</p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">Proposals</p>
+                        <p class="mt-1 font-medium text-gray-900">{{ $organization->event_proposals_count }}</p>
+                    </div>
+
                 </div>
             </div>
 
